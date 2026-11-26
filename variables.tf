@@ -20,6 +20,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.data_protection_resource_guards : (
+        length(v.name) >= 1 && length(v.name) <= 260
+      )
+    ])
+    error_message = "must be between 1 and 260 characters"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.data_protection_resource_guards : (
         length(v.resource_group_name) <= 90
       )
     ])
@@ -57,6 +65,6 @@ EOT
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 7 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 5 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
