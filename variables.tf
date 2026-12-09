@@ -8,6 +8,11 @@ Required:
 Optional:
     - tags
     - vault_critical_operation_exclusion_list
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -16,6 +21,12 @@ EOT
     resource_group_name                     = string
     tags                                    = optional(map(string))
     vault_critical_operation_exclusion_list = optional(list(string))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
